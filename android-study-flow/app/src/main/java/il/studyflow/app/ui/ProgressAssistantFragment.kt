@@ -136,10 +136,18 @@ class ProgressAssistantFragment : Fragment() {
 
         binding.btnAddKnowledge.setOnClickListener { showAddKnowledgeDialog(db) }
         binding.btnExportBackup.setOnClickListener {
-            exportLauncher.launch("study-flow-backup-${LocalDate.now()}.json")
+            runCatching {
+                exportLauncher.launch("study-flow-backup-${LocalDate.now()}.json")
+            }.onFailure {
+                Toast.makeText(requireContext(), "אין במכשיר בוחר קבצים לייצוא גיבוי.", Toast.LENGTH_LONG).show()
+            }
         }
         binding.btnImportBackup.setOnClickListener {
-            importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+            runCatching {
+                importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+            }.onFailure {
+                Toast.makeText(requireContext(), "אין במכשיר בוחר קבצים לשחזור גיבוי.", Toast.LENGTH_LONG).show()
+            }
         }
 
         observeStats(db)

@@ -104,7 +104,7 @@ class StudyTimerService : Service() {
 
             val nm = getSystemService(NotificationManager::class.java)
             nm?.notify(NOTIF_ID_RUNNING, buildRunningNotification(remaining, subject, isRunning = false))
-            stopForeground(STOP_FOREGROUND_DETACH)
+            stopForegroundCompat(removeNotification = false)
             stopSelf()
         }
     }
@@ -127,7 +127,7 @@ class StudyTimerService : Service() {
         cancelAlarm()
         scope.launch {
             clearTimerState()
-            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopForegroundCompat(removeNotification = true)
             stopSelf()
         }
     }
@@ -160,8 +160,17 @@ class StudyTimerService : Service() {
             }
 
             clearTimerState()
-            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopForegroundCompat(removeNotification = true)
             stopSelf()
+        }
+    }
+
+    private fun stopForegroundCompat(removeNotification: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(if (removeNotification) STOP_FOREGROUND_REMOVE else STOP_FOREGROUND_DETACH)
+        } else {
+            @Suppress("DEPRECATION")
+            stopForeground(removeNotification)
         }
     }
 

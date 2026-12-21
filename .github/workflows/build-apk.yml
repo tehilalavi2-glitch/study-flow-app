@@ -1,4 +1,4 @@
-name: Build StudyFlow APK
+name: Build StudyFlow Kosher APK
 
 on:
   workflow_dispatch:
@@ -31,12 +31,14 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
+      - name: Build Kosher Universal Release APK (Android 6.0+)
         working-directory: android-study-flow
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk STUDY-FLOW-kosher.apk
 
-      - name: Upload installable APK
+      - name: Upload Kosher APK
         uses: actions/upload-artifact@v4
         with:
-          name: STUDY-FLOW-debug-apk
-          path: android-study-flow/app/build/outputs/apk/debug/app-debug.apk
+          name: STUDY-FLOW-kosher-apk
+          path: android-study-flow/STUDY-FLOW-kosher.apk

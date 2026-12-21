@@ -3,6 +3,7 @@ package il.studyflow.app
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.os.Build
 import il.studyflow.app.data.StudyFlowDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -11,7 +12,7 @@ import kotlinx.coroutines.launch
 
 /**
  * מחלקת האפליקציה הראשית.
- * מאתחלת את ערוצי ההתראות המקומיים ומסד הנתונים Room (אופליין מלא).
+ * מאתחלת את ערוצי ההתראות המקומיים (ב-Android 8+) ומסד הנתונים Room (אופליין מלא, Android 6.0+).
  */
 class StudyFlowApp : Application() {
 
@@ -30,6 +31,7 @@ class StudyFlowApp : Application() {
     }
 
     private fun createNotificationChannels() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(NotificationManager::class.java) ?: return
         val timerChannel = NotificationChannel(
             CHANNEL_TIMER,

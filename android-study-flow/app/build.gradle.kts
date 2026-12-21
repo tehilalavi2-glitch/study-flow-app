@@ -19,10 +19,11 @@ android {
 
     defaultConfig {
         applicationId = "il.studyflow.app"
-        minSdk = 28 // Android 9.0 (Pie)
+        // תאימות מקסימלית גם לנגנים כשרים וישנים יותר (Android 6.0 עד Android 14)
+        minSdk = 23
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0-kosher"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("iw", "he")
@@ -35,6 +36,8 @@ android {
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
+                enableV1Signing = true
+                enableV2Signing = true
             }
         }
     }
@@ -47,12 +50,16 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                // חתימה אוטומטית עקבית (כולל v1 ל-Android 6/7) להתקנה מהירה ללא תלות במפתח חיצוני
+                signingConfigs.getByName("debug")
             }
         }
     }
@@ -60,6 +67,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
@@ -82,7 +90,10 @@ android {
 }
 
 dependencies {
-    // Core AndroidX - lightweight & Android 9 (API 28) compatible
+    // מאפשר ל-java.time לעבוד חלק גם על Android 6.0–7.1 (API 23–25)
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+
+    // Core AndroidX - קל משקל ותואם לנגנים כשרים ללא שירותי גוגל/רשת
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
@@ -95,7 +106,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // Room (SQLite) - 100% local offline database (wired in Stage 2)
+    // Room (SQLite) - 100% מסד נתונים מקומי אופליין
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
