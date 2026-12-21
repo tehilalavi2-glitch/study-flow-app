@@ -1,6 +1,6 @@
-# STUDY FLOW — גרסה כשרה 100% אופליין (`1.1.0-kosher`, Android 6.0+)
+# STUDY FLOW — גרסה כשרה 100% אופליין (`1.2.0-kosher`, Android 5.0+)
 
-> **סטטוס הפרויקט:** **כל שלבים 1–8 הושלמו + התאמה מלאה לנגנים כשרים** (כגון סופר סטאר, OIL SKY ועוד). תומך מ-**Android 6.0 (API 23)** ועד Android 14, עם `coreLibraryDesugaring`, אייקוני PNG תואמים לגרסאות ישנות, **ללא אינטרנט, ללא Wi-Fi, ללא SIM, ללא בלוטות׳, ללא מצלמה וללא מיקום**, ונבנה כ-APK מכווץ וקטן (`STUDY-FLOW-kosher.apk`).
+> **סטטוס הפרויקט:** **כל שלבים 1–8 הושלמו + התאמה מלאה לנגנים כשרים וישנים** (כגון סופר סטאר, OIL SKY ועוד). תומך מ-**Android 5.0 (API 21)** ועד Android 14 (`targetSdk = 33`), חתימת `v1 + v2` תואמת למתקינים ישנים, `coreLibraryDesugaring`, אייקוני PNG תואמים, **ללא אינטרנט, ללא Wi-Fi, ללא SIM, ללא בלוטות׳, ללא מצלמה וללא מיקום**, ונבנה כ-APK מכווץ וקטן (`STUDY-FLOW-kosher.apk`).
 
 ## מה כלול באפליקציה?
 1. **מסך בית ראשי (`HomeFragment`):** תאריך עברי + לועזי מקומי, התקדמות יומית חיה, מבחנים קרובים, לו״ז היום (כולל חוגים חוזרים), קיצור לטיימר ולמתכנן החכם.
@@ -24,7 +24,7 @@
 
 ### אפשרות ב׳ — בנייה מקומית ו-APK חתום (Release) ב-Android Studio
 1. פתחו את התיקייה `android-study-flow` ב-**Android Studio**.
-2. המתינו לסנכרון Gradle (JDK 17, AGP 8.5.2, `minSdk = 28`, `compileSdk = 34`).
+2. המתינו לסנכרון Gradle (JDK 17, AGP 8.5.2, `minSdk = 21`, `targetSdk = 33`, `compileSdk = 34`).
 3. לבדיקה מהירה: **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 4. ל-APK חתום רשמי (Release): **Build → Generate Signed Bundle / APK → APK**, צרו קובץ keystore ושמרו אותו במקום בטוח (לגרסאות עדכון עתידיות חתמו עם אותו keystore והעלו את `versionCode` ו-`versionName` ב-`app/build.gradle.kts`). לחלופין הגדירו `keystore.properties` לפי `keystore.properties.example`.
 

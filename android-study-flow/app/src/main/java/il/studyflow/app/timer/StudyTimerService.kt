@@ -102,7 +102,7 @@ class StudyTimerService : Service() {
             db.preferenceDao().put(PreferenceEntity(StudyFlowDatabase.PREF_ACTIVE_TIMER_END_MS, "0"))
             db.preferenceDao().put(PreferenceEntity(StudyFlowDatabase.PREF_ACTIVE_TIMER_REMAINING_MS, remaining.toString()))
 
-            val nm = getSystemService(NotificationManager::class.java)
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.notify(NOTIF_ID_RUNNING, buildRunningNotification(remaining, subject, isRunning = false))
             stopForegroundCompat(removeNotification = false)
             stopSelf()
@@ -177,7 +177,7 @@ class StudyTimerService : Service() {
     private fun startTickLoop(endMs: Long, subject: String) {
         tickJob?.cancel()
         tickJob = scope.launch {
-            val nm = getSystemService(NotificationManager::class.java)
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             while (isActive) {
                 val remaining = endMs - System.currentTimeMillis()
                 if (remaining <= 0L) {
@@ -202,8 +202,10 @@ class StudyTimerService : Service() {
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
-            } else {
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+            } else {
+                am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
             }
         }
     }
@@ -213,13 +215,21 @@ class StudyTimerService : Service() {
         am.cancel(alarmPendingIntent())
     }
 
+    private fun pendingIntentFlags(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        } else {
+            PendingIntent.FLAG_UPDATE_CURRENT
+        }
+    }
+
     private fun alarmPendingIntent(): PendingIntent {
         val intent = Intent(this, TimerAlarmReceiver::class.java)
         return PendingIntent.getBroadcast(
             this,
             REQ_ALARM,
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            pendingIntentFlags()
         )
     }
 
@@ -231,7 +241,7 @@ class StudyTimerService : Service() {
             this,
             REQ_OPEN,
             openIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            pendingIntentFlags()
         )
 
         val toggleIntent = Intent(this, StudyTimerService::class.java).apply {
@@ -241,7 +251,7 @@ class StudyTimerService : Service() {
             this,
             REQ_TOGGLE,
             toggleIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            pendingIntentFlags()
         )
 
         val stopIntent = Intent(this, StudyTimerService::class.java).apply { action = ACTION_STOP }
@@ -249,7 +259,7 @@ class StudyTimerService : Service() {
             this,
             REQ_STOP,
             stopIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            pendingIntentFlags()
         )
 
         val title = if (subject.isNotBlank()) "למידה: $subject" else "טיימר למידה"
@@ -268,7 +278,7 @@ class StudyTimerService : Service() {
     }
 
     private fun postCompletionNotification(minutes: Int, subject: String) {
-        val nm = getSystemService(NotificationManager::class.java) ?: return
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val label = if (subject.isNotBlank()) " ($subject)" else ""
         val notif = NotificationCompat.Builder(this, StudyFlowApp.CHANNEL_TIMER_DONE)
             .setSmallIcon(R.drawable.ic_timer)

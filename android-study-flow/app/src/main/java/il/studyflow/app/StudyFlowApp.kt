@@ -32,7 +32,7 @@ class StudyFlowApp : Application() {
 
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val manager = getSystemService(NotificationManager::class.java) ?: return
+        val manager = getSystemService(android.content.Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val timerChannel = NotificationChannel(
             CHANNEL_TIMER,
             getString(R.string.notif_channel_timer_name),

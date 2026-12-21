@@ -31,7 +31,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Kosher Universal Release APK (Android 6.0+)
+      - name: Build Kosher Universal Release APK (Android 5.0+)
         run: |
           gradle assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk STUDY-FLOW-kosher.apk
