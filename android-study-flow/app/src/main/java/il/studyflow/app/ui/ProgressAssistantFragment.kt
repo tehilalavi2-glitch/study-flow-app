@@ -220,14 +220,15 @@ class ProgressAssistantFragment : Fragment() {
             val topicsByExam = snap.topics.groupBy { it.examId }
             activeExams.forEach { exam ->
                 val list = topicsByExam[exam.id].orEmpty()
-                val score = list.sumOf {
-                    when (it.masteryStatus) {
+                val score: Int = list.sumOf { topic ->
+                    val weight: Int = when (topic.masteryStatus) {
                         MasteryStatus.MASTERED.name -> 4
                         MasteryStatus.COMPLETED.name -> 3
                         MasteryStatus.NEEDS_PRACTICE.name -> 2
                         MasteryStatus.LEARNING.name -> 1
                         else -> 0
                     }
+                    weight
                 }
                 val pct = if (list.isEmpty()) 0 else ((score * 100f) / (list.size * 4f)).toInt()
                 val wrap = LinearLayout(requireContext()).apply {
