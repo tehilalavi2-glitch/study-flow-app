@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StudyFlow" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sf_purple</item>
+        <item name="colorOnPrimary">@color/sf_white</item>
+        <item name="colorPrimaryContainer">@color/sf_purple_soft</item>
+        <item name="colorOnPrimaryContainer">@color/sf_text_primary</item>
+
+        <item name="colorSecondary">@color/sf_pink</item>
+        <item name="colorOnSecondary">@color/sf_white</item>
+        <item name="colorSecondaryContainer">@color/sf_pink_soft</item>
+        <item name="colorOnSecondaryContainer">@color/sf_text_primary</item>
+
+        <item name="colorTertiary">@color/sf_mint</item>
+        <item name="colorOnTertiary">@color/sf_white</item>
+        <item name="colorTertiaryContainer">@color/sf_mint_soft</item>
+
+        <item name="android:windowBackground">@color/sf_bg</item>
+        <item name="android:statusBarColor">@color/sf_purple_soft</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/sf_surface</item>
+
+        <!-- כפיית RTL מלאה בכל המערכת -->
+        <item name="android:layoutDirection">rtl</item>
+        <item name="android:textDirection">rtl</item>
+    </style>
+
+    <style name="Widget.StudyFlow.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/sf_surface</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="strokeColor">@color/sf_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="Widget.StudyFlow.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/sf_surface</item>
+        <item name="itemIconTint">@color/sf_nav_item_tint</item>
+        <item name="itemTextColor">@color/sf_nav_item_tint</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.StudyFlow.ActiveIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.StudyFlow.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sf_purple_soft</item>
+    </style>
+</resources>

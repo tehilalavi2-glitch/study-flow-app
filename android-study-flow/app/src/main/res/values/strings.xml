@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">STUDY FLOW</string>
+    <string name="app_subtitle">מרחב הלמידה השקט שלך · אופליין</string>
+
+    <!-- ניווט תחתון -->
+    <string name="nav_home">ראשי</string>
+    <string name="nav_calendar">לוח</string>
+    <string name="nav_tasks">משימות</string>
+    <string name="nav_timer">טיימר</string>
+    <string name="nav_progress">התקדמות</string>
+
+    <!-- מסך הבית -->
+    <string name="home_greeting">יום למידה רגוע ומאורגן</string>
+    <string name="home_hebrew_date_pending">תאריך עברי מקומי יתווסף בשלב 2</string>
+    <string name="home_quick_timer">הפעל טיימר למידה</string>
+    <string name="home_daily_progress_title">התקדמות יומית</string>
+    <string name="home_daily_progress_subtitle">0 דקות למידה היום · 0/0 משימות הושלמו</string>
+    <string name="home_upcoming_exams_title">מבחנים קרובים</string>
+    <string name="home_upcoming_exams_empty">אין עדיין מבחנים רשומים. יתאפשר בשלב 4.</string>
+    <string name="home_today_schedule_title">לו״ז למידה להיום</string>
+    <string name="home_today_schedule_empty">לוח הלמידה והחוגים הקבועים יתחברו בשלבים 3–5.</string>
+    <string name="home_offline_badge">מצב לא מקוון מלא</string>
+
+    <!-- מסכי שלד -->
+    <string name="stage_calendar_title">לוח שנה חכם ועברי</string>
+    <string name="stage_calendar_desc">תצוגה יומית, שבועית וחודשית, אירועים חוזרים, חוגים קבועים והמרה עברית מקומית ללא אינטרנט. ייבנה בשלבים 2–3.</string>
+
+    <string name="stage_tasks_title">משימות, מבחנים ונושאי לימוד</string>
+    <string name="stage_tasks_desc">ניהול מבחנים, מקצועות, מפת שליטה צבעונית, עדיפויות ומתכנן למידה חכם מקומי. ייבנה בשלבים 4–5.</string>
+
+    <string name="stage_timer_title">טיימר למידה מדויק</string>
+    <string name="stage_timer_desc">טיימר רקע אמין ל-Android 9 לפי חותמות זמן, התראת סיום עם בחירת צליל ועוצמה ושמירת היסטוריה ב-SQLite. ייבנה בשלב 6.</string>
+
+    <string name="stage_progress_title">התקדמות, הישגים ועוזר מקומי</string>
+    <string name="stage_progress_desc">גרפים שבועיים וחודשיים, תגי הישגים, גיבוי מקומי ועוזר למידה אופליין (מאגר ידע ניתן לחיפוש). ייבנה בשלבים 7–8.</string>
+
+    <!-- ערוץ התראות -->
+    <string name="notif_channel_timer_name">טיימר למידה</string>
+    <string name="notif_channel_timer_desc">התראה קבועה בזמן ספירת טיימר הלמידה ובסיומו</string>
+</resources>

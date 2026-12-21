@@ -1,0 +1,58 @@
+package il.studyflow.app
+
+import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import il.studyflow.app.data.StudyFlowDatabase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
+/**
+ * מחלקת האפליקציה הראשית.
+ * מאתחלת את ערוצי ההתראות המקומיים ומסד הנתונים Room (אופליין מלא).
+ */
+class StudyFlowApp : Application() {
+
+    val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val database: StudyFlowDatabase by lazy {
+        StudyFlowDatabase.getInstance(this)
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        createNotificationChannels()
+        applicationScope.launch {
+            database.ensureSeeded()
+        }
+    }
+
+    private fun createNotificationChannels() {
+        val manager = getSystemService(NotificationManager::class.java) ?: return
+        val timerChannel = NotificationChannel(
+            CHANNEL_TIMER,
+            getString(R.string.notif_channel_timer_name),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = getString(R.string.notif_channel_timer_desc)
+            setShowBadge(false)
+        }
+        val doneChannel = NotificationChannel(
+            CHANNEL_TIMER_DONE,
+            "סיום טיימר למידה",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = "התראה כאשר סשן למידה מסתיים"
+            enableVibration(true)
+        }
+        manager.createNotificationChannel(timerChannel)
+        manager.createNotificationChannel(doneChannel)
+    }
+
+    companion object {
+        const val CHANNEL_TIMER = "study_flow_timer_channel"
+        const val CHANNEL_TIMER_DONE = "study_flow_timer_done_channel"
+    }
+}

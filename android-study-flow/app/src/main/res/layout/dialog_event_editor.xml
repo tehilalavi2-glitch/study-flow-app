@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="כותרת">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_event_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="תיאור (לא חובה)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_event_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:maxLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- תאריך -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_pick_date"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:text="בחר תאריך" />
+
+        <!-- שעת התחלה וסיום -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_pick_start"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="התחלה" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_pick_end"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="סיום" />
+        </LinearLayout>
+
+        <!-- קטגוריה -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="קטגוריה"
+            android:textColor="@color/sf_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinner_category"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp" />
+
+        <!-- צבע -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="צבע"
+            android:textColor="@color/sf_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rg_event_color"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <RadioButton android:id="@+id/rb_purple" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/sf_purple" android:checked="true" android:text="סגול" android:textSize="12sp" />
+            <RadioButton android:id="@+id/rb_pink" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/sf_pink" android:text="ורוד" android:textSize="12sp" />
+            <RadioButton android:id="@+id/rb_blue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/sf_blue" android:text="תכלת" android:textSize="12sp" />
+            <RadioButton android:id="@+id/rb_mint" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/sf_mint" android:text="מנטה" android:textSize="12sp" />
+        </RadioGroup>
+
+        <!-- חזרה -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="חזרה"
+            android:textColor="@color/sf_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinner_repeat"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp" />
+
+        <!-- ימי שבוע קבועים (נראה רק בחזרה שבועית) -->
+        <LinearLayout
+            android:id="@+id/container_weekly_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ימים קבועים בשבוע (לחוגים ופעילויות):"
+                android:textColor="@color/sf_text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <CheckBox android:id="@+id/cb_sun" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="א׳" android:textSize="12sp" />
+                <CheckBox android:id="@+id/cb_mon" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ב׳" android:textSize="12sp" />
+                <CheckBox android:id="@+id/cb_tue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ג׳" android:textSize="12sp" />
+                <CheckBox android:id="@+id/cb_wed" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ד׳" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <CheckBox android:id="@+id/cb_thu" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ה׳" android:textSize="12sp" />
+                <CheckBox android:id="@+id/cb_fri" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ו׳" android:textSize="12sp" />
+                <CheckBox android:id="@+id/cb_sat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ש׳" android:textSize="12sp" />
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- זהות ויזואלית: פסטל בוגר ורגוע -->
+    <color name="sf_purple">#7B5EA7</color>
+    <color name="sf_purple_dark">#5E4487</color>
+    <color name="sf_purple_soft">#EFE8F9</color>
+
+    <color name="sf_pink">#C97896</color>
+    <color name="sf_pink_soft">#FBEEF3</color>
+
+    <color name="sf_blue">#5C91C9</color>
+    <color name="sf_blue_soft">#EAF3FC</color>
+
+    <color name="sf_mint">#4FA889</color>
+    <color name="sf_mint_soft">#E6F5EF</color>
+
+    <color name="sf_bg">#FBF9FD</color>
+    <color name="sf_surface">#FFFFFF</color>
+    <color name="sf_stroke">#E8E0F0</color>
+
+    <color name="sf_text_primary">#2B2336</color>
+    <color name="sf_text_secondary">#6B6078</color>
+    <color name="sf_white">#FFFFFF</color>
+
+    <color name="ic_launcher_background">#EFE8F9</color>
+</resources>
